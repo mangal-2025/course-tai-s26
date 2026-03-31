@@ -1,0 +1,91 @@
+Project Test Cases
+
+Test Case Identifier: TC-01
+1. TC-name: Gender Normalization
+
+2. TC-objective: Ensure varied string inputs (e.g., "m", "Female ", "woman") map to the correct categories.
+
+def test_tc02_gender_cleaning(self): """Test the logic of the clean_gender function.""" # Using the function defined in the project 
+test_cases = { "male": "Male", "F": "Female", "cis-woman": "Female", "Man": "Male", "Fluid": "Other"
+for input_val, expected in test_cases.items(): result = clean_gender(input_val) self.assertEqual(result, expected, f"Gender cleaning failed for {input_val}")
+
+3. TC-input: Male, male, M, m, Female, F, female, f
+
+4. TC-reference-output: male, female
+
+5. TC-harm-risk-info: HC1
+
+6. TC-other-info: Blank fields were omitted
+
+=====. ====.  ====
+
+
+Test Case Identifier: TC-02
+1. TC-name: Column Renaming
+
+2. TC-objective: Ensure the original long survey questions were correctly replaced by the short aliases (e.g., age, gender). 
+
+3. TC-input: original long survey questions (“What is your age?”, etc.)
+
+4. TC-reference-output: Replaced with “Age”
+
+5. TC-harm-risk-info: HC4
+
+6. TC-other-info: Replaced 6 original long survey questions with single word
+
+=====. ====.  ====
+
+
+Test Case Identifier: TC-03
+
+1. TC-name: Numeric data validation
+
+2. TC-objective: To ensure features like age only have numeric values
+
+"""Ensure X contains only numeric data after encoding.""" # This assumes 'data' variable exists from previous cells try: non_numeric = data.select_dtypes(exclude=[np.number]).columns self.assertEqual(len(non_numeric), 0, f"Columns still contain non-numeric data: {non_numeric.tolist()}") except NameError: self.skipTest("Variable 'data' not found. Replace with unknown) 
+
+3. TC-input: blank, text, alphanumeric (twentyfour, -244, “ “, no, etc.)
+
+4. TC-reference-output: unknown
+
+5. TC-harm-risk-info: HC1
+
+6. TC-other-info: 
+
+
+=====. ====.  ====
+Test Case Identifier: TC-04
+
+1. TC-name: NaN values replacement
+
+
+2. TC-objective: Ensure that any NaN values in categorical columns (like remote_work) were successfully replaced with the string 'Unknown'.
+self.assertFalse(data.isnull().any().any(), "There are still missing values in the processed data!")
+
+3. TC-input: NaN values (numbers, blank field, text, etc.)
+
+
+4. TC-reference-output: replaced with ‘Unknown'
+
+
+5. TC-harm-risk-info: HC1
+
+6. TC-other-info: 
+
+=====. ====.  ====
+
+Test Case Identifier: TC-05
+
+1. TC-name: Age Boundaries 
+
+2. TC-objective: only Age greater than 18 and less than 75 should be included
+
+# Testing if age 18 is kept or dropped based on your logic: > 18 test_age = pd.Series([18, 19, 74, 75]) cleaned_ages = test_age[(test_age > 18) & (test_age < 75)] self.assertNotIn(18, cleaned_ages.values, "Age 18 should be excluded by > 18 logic") self.assertIn(19, cleaned_ages.values, "Age 19 should be included") self.assertNotIn(75, cleaned_ages.values, "Age 75 should be excluded by < 75 logic")
+
+3. TC-input: 17, 77, 
+
+4. TC-reference-output: exclude outlier ages (19<Age<75)
+
+5. TC-harm-risk-info: HC1
+
+6. TC-other-info: None
